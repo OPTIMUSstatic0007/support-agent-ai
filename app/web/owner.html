@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner page</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/base.css">
+<link rel="stylesheet" href="/static/owner.css">
+</head>
+<body>
+<form class="login" id="login" hidden>
+  <h1>Owner page</h1>
+  <label for="password">Password</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <button class="main">Sign in</button>
+  <p class="error" id="login-error" role="alert"></p>
+</form>
+<div id="app" hidden>
+  <header>
+    <h1>Which business is on show?</h1>
+    <p><span id="model"></span> <a href="/" target="_blank" rel="noopener">Open the customer page</a> <button class="link" id="logout">Sign out</button></p>
+  </header>
+  <div class="signs" id="signs"></div>
+  <p class="status" id="status" role="status"></p>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-requests" aria-controls="requests">Requests</button>
+    <button role="tab" id="tab-chats" aria-controls="chats">Chats</button>
+    <button role="tab" id="tab-documents" aria-controls="documents">Documents</button>
+  </nav>
+  <section id="requests" role="tabpanel" aria-labelledby="tab-requests"></section>
+  <section id="chats" role="tabpanel" aria-labelledby="tab-chats" hidden>
+    <div id="chat-list"></div>
+    <div id="chat-view" hidden></div>
+  </section>
+  <section id="documents" role="tabpanel" aria-labelledby="tab-documents" hidden></section>
+</div>
+<script src="/static/owner.js"></script>
+</body>
+</html>

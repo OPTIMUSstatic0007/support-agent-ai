@@ -1,0 +1,14 @@
+{
+  "id": "dental-clinic",
+  "name": "Neem Tree Dental",
+  "tagline": "Gentle dental care for the whole family",
+  "kind": "dental clinic",
+  "about": "A family dental clinic with three dentists. This is a demo clinic with invented details.",
+  "colours": {"primary": "#0f5c4d", "accent": "#f2b84b", "background": "#f4f8f5"},
+  "greeting": "Namaste! Ask me about treatments, prices or timings, or book a visit. English, Hindi and Hinglish all work.",
+  "actions": ["search_catalog", "find_department", "book_appointment"],
+  "safety": "clinic",
+  "contact": {"address": "2nd floor, Sample Plaza, Andheri West, Mumbai (demo address)", "phone": "00000 11111 (demo number)"},
+  "hours": {"mon": ["10:00", "20:00"], "tue": ["10:00", "20:00"], "wed": ["10:00", "20:00"], "thu": ["10:00", "20:00"], "fri": ["10:00", "20:00"], "sat": ["10:00", "17:00"], "sun": null},
+  "suggestions": ["Root canal ka kitna charge hai?", "Does teeth cleaning hurt?", "Do you treat children?", "Book a visit"]
+}

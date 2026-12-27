@@ -1,0 +1,14 @@
+{
+  "id": "medical-clinic",
+  "name": "Sehat Corner Clinic",
+  "tagline": "Your neighbourhood doctors",
+  "kind": "medical clinic",
+  "about": "A general medical clinic with five doctors and a blood test counter. This is a demo clinic with invented details.",
+  "colours": {"primary": "#1d4f91", "accent": "#ffb199", "background": "#f1f5fb"},
+  "greeting": "Namaste! Ask which doctor to see, how to prepare for a test, or book a visit. In an emergency, call 112.",
+  "actions": ["search_catalog", "find_department", "book_appointment"],
+  "safety": "clinic",
+  "contact": {"address": "Ground floor, Sample Heights, Dadar West, Mumbai (demo address)", "phone": "00000 22222 (demo number)"},
+  "hours": {"mon": ["08:00", "21:00"], "tue": ["08:00", "21:00"], "wed": ["08:00", "21:00"], "thu": ["08:00", "21:00"], "fri": ["08:00", "21:00"], "sat": ["08:00", "18:00"], "sun": null},
+  "suggestions": ["Which doctor for skin problems?", "Sugar test ke liye khaali pet aana hai?", "Full body check-up price", "Book a visit"]
+}

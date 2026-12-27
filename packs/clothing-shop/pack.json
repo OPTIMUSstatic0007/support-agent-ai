@@ -1,0 +1,13 @@
+{
+  "id": "clothing-shop",
+  "name": "Dhaaga Street",
+  "tagline": "Everyday Indian wear, delivered",
+  "kind": "online clothing and footwear shop",
+  "about": "An online shop for Indian wear, casual wear and footwear, with one store in Mumbai. This is a demo shop with invented details.",
+  "colours": {"primary": "#6b1f52", "accent": "#7fd1c0", "background": "#f9f3f7"},
+  "greeting": "Hi! Ask about sizes, delivery or returns, or give me your order number to see where it is.",
+  "actions": ["search_catalog", "order_status", "return_request", "enquiry"],
+  "contact": {"address": "Shop 4, Sample Arcade, Linking Road, Bandra West, Mumbai (demo address)", "phone": "00000 33333 (demo number)"},
+  "hours": {"mon": ["11:00", "21:00"], "tue": ["11:00", "21:00"], "wed": ["11:00", "21:00"], "thu": ["11:00", "21:00"], "fri": ["11:00", "21:00"], "sat": ["11:00", "21:00"], "sun": null},
+  "suggestions": ["Where is my order?", "Can I return worn shoes?", "Kurta under 1000", "COD milega?"]
+}
