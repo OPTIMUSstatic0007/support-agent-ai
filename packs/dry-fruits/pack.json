@@ -1,0 +1,14 @@
+{
+  "id": "dry-fruits",
+  "name": "Badami & Sons",
+  "tagline": "Dry fruits, wholesale and retail",
+  "kind": "dry fruits shop",
+  "about": "A dry fruits, nuts and seeds shop in Masjid Bunder, Mumbai, with 2 branches. Wholesale and retail. This is a demo shop with invented details.",
+  "colours": {"primary": "#5a3216", "accent": "#a9c95a", "background": "#f6f4ec"},
+  "greeting": "Namaste! Ask for today's rates, gift boxes or a wholesale quote.",
+  "actions": ["search_catalog", "enquiry"],
+  "demo_label": "Demo. All rates here are sample data.",
+  "contact": {"address": "Masjid Bunder, Mumbai (demo address)", "phone": "00000 44444 (demo number)"},
+  "hours": {"mon": ["10:00", "20:00"], "tue": ["10:00", "20:00"], "wed": ["10:00", "20:00"], "thu": ["10:00", "20:00"], "fri": ["10:00", "20:00"], "sat": ["10:00", "20:00"], "sun": null},
+  "suggestions": ["Kaju ka rate kya hai?", "Gift boxes under 1000", "Wholesale rate for 50 kg almonds", "How do I store walnuts?"]
+}

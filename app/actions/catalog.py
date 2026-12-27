@@ -76,6 +76,23 @@ def find_items(pack: Pack, query: str, *, jain=False, vegan=False, max_price: fl
     return [item for score, _, item in scored if -score >= (0.99 if top >= 0.99 else top - 0.15)]
 
 
+def named_items(pack: Pack, text: str) -> list[dict]:
+    """Items whose name or alias of two or more words is in the customer's own words, longest first.
+
+    The model translates what people type, and a phrase such as "akal daad" can come back as something broader.
+    """
+    words = f" {' '.join(_words(text))} "
+    best, found = 1, []
+    for item in pack.records("catalog"):
+        names = [_words(name) for name in (item["name"], *item.get("aliases", []))]
+        length = max((len(n) for n in names if f" {' '.join(n)} " in words), default=0)
+        if length > best:
+            best, found = length, [item]
+        elif length == best and length > 1:
+            found.append(item)
+    return found
+
+
 def item_card(item: dict, language: Language = "en") -> dict:
     tags = [t for t, on in (("Jain option", item.get("jain")), ("Vegan", item.get("vegan"))) if on]
     if item.get("sizes"):

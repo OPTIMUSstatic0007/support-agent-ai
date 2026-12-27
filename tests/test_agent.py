@@ -12,7 +12,7 @@ from tests.test_actions import SHOP
 
 
 def plan(route="documents", action="none", item="", question="opening hours", **more):
-    return {"route": route, "action": action, "item": item, "question": question, "jain": False, "vegan": False,
+    return {"route": action if route == "action" else route, "item": item, "question": question, "jain": False, "vegan": False,
             "max_price": 0, **more}
 
 

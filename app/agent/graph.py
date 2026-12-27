@@ -6,7 +6,7 @@ from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from app.actions.catalog import MAX_CARDS, find_items, find_staff, item_card, item_line
+from app.actions.catalog import MAX_CARDS, find_items, find_staff, item_card, item_line, named_items
 from app.actions.flows import FlowReply, Flows
 from app.agent.prompts import ANSWER_SCHEMA, answer_prompt, business_facts, router_prompt, router_schema
 from app.core.logging import logger
@@ -180,6 +180,7 @@ class Agent:
     def _route(self, state: State) -> dict:
         messages = [*state["history"], {"role": "user", "content": state["text"]}]
         plan = self.llm.chat_json(router_prompt(self.pack), messages, router_schema(self.pack))
+        logger.debug(f"plan {plan}")
         route, language = plan["route"], state["language"]
         if self.pack.safety == "clinic" and route == "emergency":
             return {"reply": self._emergency("medical", state)}
@@ -187,7 +188,9 @@ class Agent:
             return {"reply": self._medical_advice(language)}
         if route == "smalltalk":
             return {"reply": self._smalltalk(language)}
-        if route == "action" and plan["action"] not in self.pack.actions or route not in ("action", "person"):
+        if route in self.pack.actions:
+            plan |= {"route": "action", "action": route}
+        elif route != "person":
             plan["route"] = "documents"
         return {"plan": plan}
 
@@ -199,7 +202,10 @@ class Agent:
         action, item = plan["action"], str(plan["item"])
         if action == "search_catalog":
             limit = plan["max_price"] if plan["max_price"] and plan["max_price"] > 0 else None
-            items = find_items(self.pack, item, jain=plan["jain"], vegan=plan["vegan"], max_price=limit)
+            plain = not (limit or plan["jain"] or plan["vegan"])
+            items = (named_items(self.pack, state["text"]) if plain else []) or find_items(
+                self.pack, item, jain=plan["jain"], vegan=plan["vegan"], max_price=limit
+            )
             if not items:
                 return {}
             book = "book_appointment" in self.pack.actions
@@ -239,7 +245,8 @@ class Agent:
         allowed = "\n".join(text for _, text in passages) + f"\n{state['text']}\n{self.store.now():%d %Y}"
         for attempt in range(2):
             result = self.llm.chat_json(system, messages, ANSWER_SCHEMA)
-            answer = str(result["answer"]).strip()
+            # The model sometimes repeats its source list inside the text.
+            answer = re.sub(r"\s*([(\[]?\bsources?\b ?:? ?[\[(]?[\d, ]+[\])]*|\[[\d, ]+\])\.?\s*$", "", str(result["answer"]), flags=re.I).strip()
             if not result["answered"] or not answer:
                 return {"reply": self._offer_team("not_covered", language)}
             if self.pack.safety == "clinic" and names_medicine(answer) and not names_medicine(allowed):

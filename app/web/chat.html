@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Ask us anything</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/base.css">
+<link rel="stylesheet" href="/static/chat.css">
+</head>
+<body>
+<main class="shop">
+  <section class="front" aria-label="About the business">
+    <div class="sign">
+      <h1 id="name"></h1>
+      <p id="tagline"></p>
+    </div>
+    <div class="tag" id="tag" hidden><span id="tag-state"></span><small id="tag-detail"></small></div>
+    <div class="shelf" id="shelf" hidden>
+      <h2>Often asked about</h2>
+      <ul id="highlights"></ul>
+    </div>
+    <p class="demo" id="demo"></p>
+  </section>
+  <section class="counter" aria-label="Chat">
+    <div class="log" id="log" role="log" aria-live="polite" tabindex="0"></div>
+    <div class="choices" id="choices" aria-label="Suggested replies"></div>
+    <form id="form">
+      <label class="sr" for="text">Your message</label>
+      <textarea id="text" rows="1" placeholder="Type your question" autocomplete="off" enterkeyhint="send"></textarea>
+      <button id="send">Send</button>
+    </form>
+  </section>
+</main>
+<noscript>Please turn on JavaScript to use the chat.</noscript>
+<script src="/static/chat.js"></script>
+</body>
+</html>

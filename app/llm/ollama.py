@@ -39,7 +39,13 @@ class OllamaLLM:
     def embed(self, texts: list[str]) -> list[list[float]]:
         if not texts:
             return []
-        reply = self._post("/api/embed", {"model": self.embed_name, "input": texts, "keep_alive": "30m"})
+        reply = self._post("/api/embed", {
+            "model": self.embed_name,
+            "input": texts,
+            "keep_alive": "30m",
+            # On the processor: on an 8 GB card it would push the chat model out, and reloading that takes 20 seconds.
+            "options": {"num_gpu": 0},
+        })
         vectors = reply.get("embeddings") or []
         if len(vectors) != len(texts):
             raise ModelUnavailable("Ollama returned the wrong number of embeddings")

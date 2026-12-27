@@ -1,0 +1,19 @@
+/* Baloo 2 and Mukta: Ek Type, SIL Open Font License 1.1 */
+@font-face { font-family: Baloo; src: url(fonts/baloo-latin.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: Baloo; src: url(fonts/baloo-deva.woff2) format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0900-097F, U+200C-200D, U+20B9; }
+@font-face { font-family: Mukta; src: url(fonts/mukta-latin-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Mukta; src: url(fonts/mukta-latin-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Mukta; src: url(fonts/mukta-devanagari-400.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0900-097F, U+200C-200D, U+20B9; }
+@font-face { font-family: Mukta; src: url(fonts/mukta-devanagari-600.woff2) format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0900-097F, U+200C-200D, U+20B9; }
+
+:root { --primary: #23404a; --accent: #f2b84b; --ground: #f3f6f7; --ink: #1c2426; --muted: #56646a; --line: #cfd8da; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { font: 400 17px/1.5 Mukta, sans-serif; color: var(--ink); background: var(--ground); }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { font-family: Baloo, sans-serif; line-height: 1.1; text-wrap: balance; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

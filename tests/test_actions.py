@@ -2,7 +2,7 @@ from datetime import date, datetime
 
 import pytest
 
-from app.actions.catalog import find_items, find_staff, item_line, price_text, rupees
+from app.actions.catalog import find_items, find_staff, item_line, named_items, price_text, rupees
 from app.actions.flows import Flows, read_name, read_phone
 from app.actions.slots import asked_day, free_slots
 from app.db.store import Store
@@ -201,3 +201,16 @@ def test_return_inside_the_window(shop, order):
     assert "reason" in flows.start("return", f"return {order} 9876543210", "en", chat).text
     assert "Return requested" in flows.answer(flow_of(store, chat), "Size too small", "en", chat).text
     assert store.tickets("shop")[0].data == {"id": order, "reason": "Size too small"}
+
+
+def test_named_items_uses_the_longest_phrase_the_customer_typed():
+    catalog = [
+        {"id": "a", "name": "Tooth removal", "price": 1000, "category": "x"},
+        {"id": "b", "name": "Wisdom tooth surgery", "price": 5000, "category": "x", "aliases": ["akal daad", "akal"]},
+        {"id": "c", "name": "Veg Cheese", "price": 50, "category": "x"},
+        {"id": "d", "name": "Veg Cheese Frankie", "price": 65, "category": "x"},
+    ]
+    pack = make_pack(data={"catalog": catalog})
+    assert [i["id"] for i in named_items(pack, "akal daad nikalne ka kharcha")] == ["b"]
+    assert [i["id"] for i in named_items(pack, "Veg cheese frankie price?")] == ["d"]
+    assert named_items(pack, "akal") == []
