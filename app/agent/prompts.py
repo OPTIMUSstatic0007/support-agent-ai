@@ -11,14 +11,15 @@ LANGUAGE_NAMES = {
 ACTION_HELP = {
     "search_catalog": "wants a price, rate, charge or fee (a doctor's fee too), asks what you have, or wants to see the "
     "menu or a category. Not for questions about sizes and fit, quality, care, age limits, suitability, time taken, "
-    "safety, ingredients, delivery or rules: those are documents",
+    "safety, ingredients, pack sizes, minimum quantity, delivery or rules: those are documents",
     "find_department": "which doctor or department to visit for a problem, or which doctor is available",
     "book_appointment": "wants to book or get an appointment, or asks which times are free. Not for questions about how to "
     "cancel or change one, or its fees or rules: those are documents",
     "order_status": "where an existing order is, or when it will arrive",
     "return_request": "wants to actually return or exchange an order they already have (not a question about the policy, "
     "not 'can I return X', and not a wrong or damaged item: those are documents)",
-    "enquiry": "wants a bulk, wholesale, party, catering, gifting or custom order",
+    "enquiry": "wants to place a bulk, wholesale, party, catering, gifting or custom order, or a quote for one. Not for "
+    "questions about how such orders work, such as the minimum quantity, printing or credit: those are documents",
 }
 WEEKDAY = dict(zip(DAYS, ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")))
 
