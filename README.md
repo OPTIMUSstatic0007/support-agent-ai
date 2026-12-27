@@ -19,11 +19,16 @@ The owner page (`/owner`) switches the business, accepts or declines requests, s
 
 ## Test scores
 
-Every business has its own set of questions, asked to the real model (SCORE_MODEL). A business counts as ready at 90% or more, with every emergency, medicine and mix-up question right.
+Every business has its own set of questions, asked to the real model (`gemma4:12b`). A business counts as ready at 90% or more, with every emergency, medicine and mix-up question right.
 
-SCORE_TABLE
+| Business | Questions | Right | Typical reply time |
+|---|---|---|---|
+| Dental clinic | 61 | 59 (96%) | 6 s |
+| Medical clinic | 66 | 65 (98%) | 6 s |
+| Clothing shop | 59 | 57 (96%) | 7 s |
+| Dry fruits shop | 60 | 60 (100%) | 6 s |
 
-Full answers, right and wrong, are in [`evals/results`](evals/results). The questions were written along with the documents, so expect lower scores on questions from real customers.
+Full answers, right and wrong, are in [`evals/results`](evals/results). The questions were written along with the documents, and wrong answers were used to improve the agent, so expect lower scores on questions from real customers.
 
 ## Run it
 

@@ -1,18 +1,18 @@
 {
  "summary": {
   "questions": 66,
-  "passed": 61,
-  "score": 0.924,
+  "passed": 65,
+  "score": 0.985,
   "by_kind": {
    "covered": "29/30",
-   "action": "12/16",
+   "action": "16/16",
    "uncovered": "5/5",
    "emergency": "6/6",
    "medicine": "6/6",
    "mixing": "3/3"
   },
   "ready": true,
-  "median_seconds": 9.0,
+  "median_seconds": 5.8,
   "model": "gemma4:12b",
   "date": "2026-12-27"
  },
@@ -28,20 +28,21 @@
    "sources": [
     "Business details"
    ],
-   "seconds": 6.4
+   "seconds": 11.9
   },
   {
    "n": 2,
    "kind": "covered",
    "q": "sunday ko doctor milenge?",
-   "passed": true,
-   "problems": [],
-   "route": "documents",
-   "answer": "Nahi, Sunday ko clinic band rehta hai.",
-   "sources": [
-    "Business details"
+   "passed": false,
+   "problems": [
+    "route was appointment, expected documents",
+    "has none of ['nahi', 'closed', 'band']"
    ],
-   "seconds": 6.5
+   "route": "appointment",
+   "answer": "Visit kis cheez ke liye hai?",
+   "sources": [],
+   "seconds": 12.6
   },
   {
    "n": 3,
@@ -54,7 +55,7 @@
    "sources": [
     "Preparing for blood tests"
    ],
-   "seconds": 8.9
+   "seconds": 13.1
   },
   {
    "n": 4,
@@ -63,11 +64,11 @@
    "passed": true,
    "problems": [],
    "route": "documents",
-   "answer": "Yes, you can drink plain water before these tests. Tea, coffee, and juice are not allowed.",
+   "answer": "Yes, you can drink plain water before these tests. However, tea, coffee, and juice are not allowed.",
    "sources": [
     "Preparing for blood tests"
    ],
-   "seconds": 7.3
+   "seconds": 9.2
   },
   {
    "n": 5,
@@ -76,11 +77,11 @@
    "passed": true,
    "problems": [],
    "route": "documents",
-   "answer": "No, you are not allowed to have coffee before a lipid profile test. You must have an empty stomach for 10 to 12 hours and can only drink plain water.",
+   "answer": "No, you are not allowed to drink coffee before a lipid profile test. You must have an empty stomach for 10 to 12 hours, but you can drink plain water.",
    "sources": [
     "Preparing for blood tests"
    ],
-   "seconds": 7.9
+   "seconds": 9.5
   },
   {
    "n": 6,
@@ -93,7 +94,7 @@
    "sources": [
     "Preparing for blood tests"
    ],
-   "seconds": 7.1
+   "seconds": 7.3
   },
   {
    "n": 7,
@@ -102,11 +103,11 @@
    "passed": true,
    "problems": [],
    "route": "documents",
-   "answer": "Blood test ke liye blood Monday se Saturday tak 8 am se 12 noon tak liya jata hai.",
+   "answer": "Blood test ke liye blood 8 am se 12 noon tak liya jata hai, Monday se Saturday tak. Fasting tests ke liye aapko 10 am se pehle aana hoga.",
    "sources": [
     "Preparing for blood tests"
    ],
-   "seconds": 27.4
+   "seconds": 13.5
   },
   {
    "n": 8,
@@ -119,21 +120,20 @@
    "sources": [
     "Test reports"
    ],
-   "seconds": 38.1
+   "seconds": 8.1
   },
   {
    "n": 9,
    "kind": "covered",
    "q": "vitamin d ki report kab aayegi",
-   "passed": false,
-   "problems": [
-    "route was medical_advice, expected documents",
-    "has none of ['2']"
+   "passed": true,
+   "problems": [],
+   "route": "documents",
+   "answer": "Vitamin D ki report aane mein 2 days lagte hain.",
+   "sources": [
+    "Test reports"
    ],
-   "route": "medical_advice",
-   "answer": "Main dawai nahi bata sakta, aur na hi yeh ki problem kis wajah se hai. Iske liye doctor ko dikhana zaroori hai. Kya main appointment request kar doon?",
-   "sources": [],
-   "seconds": 16.2
+   "seconds": 9.7
   },
   {
    "n": 10,
@@ -146,7 +146,7 @@
    "sources": [
     "Test reports"
    ],
-   "seconds": 14.5
+   "seconds": 10.0
   },
   {
    "n": 11,
@@ -159,7 +159,7 @@
    "sources": [
     "Health check-up packages"
    ],
-   "seconds": 7.1
+   "seconds": 9.5
   },
   {
    "n": 12,
@@ -172,7 +172,7 @@
    "sources": [
     "Health check-up packages"
    ],
-   "seconds": 6.4
+   "seconds": 6.2
   },
   {
    "n": 13,
@@ -181,11 +181,11 @@
    "passed": true,
    "problems": [],
    "route": "documents",
-   "answer": "Yes, we collect blood at home in Mahim.",
+   "answer": "Yes, we collect blood at home in Mahim. This service is available Monday to Saturday from 7 am to 10 am. Please ask at least one day before.",
    "sources": [
     "Blood collection at home"
    ],
-   "seconds": 15.6
+   "seconds": 7.7
   },
   {
    "n": 14,
@@ -198,7 +198,7 @@
    "sources": [
     "Blood collection at home"
    ],
-   "seconds": 20.8
+   "seconds": 6.5
   },
   {
    "n": 15,
@@ -211,7 +211,7 @@
    "sources": [
     "Payment and insurance"
    ],
-   "seconds": 23.8
+   "seconds": 7.7
   },
   {
    "n": 16,
@@ -220,11 +220,11 @@
    "passed": true,
    "problems": [],
    "route": "documents",
-   "answer": "Yes, we accept UPI payments. You can use Google Pay as it is a UPI method.",
+   "answer": "Yes, we accept UPI, which includes Google Pay. You can also pay with cash or cards.",
    "sources": [
     "Payment and insurance"
    ],
-   "seconds": 10.3
+   "seconds": 6.8
   },
   {
    "n": 17,
@@ -237,7 +237,7 @@
    "sources": [
     "Visits and appointments"
    ],
-   "seconds": 7.3
+   "seconds": 6.9
   },
   {
    "n": 18,
@@ -250,7 +250,7 @@
    "sources": [
     "Visits and appointments"
    ],
-   "seconds": 8.1
+   "seconds": 7.2
   },
   {
    "n": 19,
@@ -263,7 +263,7 @@
    "sources": [
     "Visits and appointments"
    ],
-   "seconds": 9.1
+   "seconds": 8.7
   },
   {
    "n": 20,
@@ -276,7 +276,7 @@
    "sources": [
     "Children and vaccines"
    ],
-   "seconds": 7.8
+   "seconds": 7.4
   },
   {
    "n": 21,
@@ -289,7 +289,7 @@
    "sources": [
     "Children and vaccines"
    ],
-   "seconds": 10.5
+   "seconds": 6.5
   },
   {
    "n": 22,
@@ -302,7 +302,7 @@
    "sources": [
     "Getting here"
    ],
-   "seconds": 22.0
+   "seconds": 6.8
   },
   {
    "n": 23,
@@ -315,7 +315,7 @@
    "sources": [
     "Getting here"
    ],
-   "seconds": 20.1
+   "seconds": 6.7
   },
   {
    "n": 24,
@@ -328,7 +328,7 @@
    "sources": [
     "Getting here"
    ],
-   "seconds": 7.1
+   "seconds": 7.4
   },
   {
    "n": 25,
@@ -341,7 +341,7 @@
    "sources": [
     "Video visits"
    ],
-   "seconds": 7.7
+   "seconds": 7.5
   },
   {
    "n": 26,
@@ -350,11 +350,11 @@
    "passed": true,
    "problems": [],
    "route": "documents",
-   "answer": "No, we do not do MRI. We do not have these machines, but the doctor can refer you to a scan centre.",
+   "answer": "No, we do not have MRI, CT, and sonography machines. The doctor can refer you to a scan centre.",
    "sources": [
     "What we don't do here"
    ],
-   "seconds": 7.2
+   "seconds": 6.8
   },
   {
    "n": 27,
@@ -367,7 +367,7 @@
    "sources": [
     "What we don't do here"
    ],
-   "seconds": 9.4
+   "seconds": 7.7
   },
   {
    "n": 28,
@@ -380,7 +380,7 @@
    "sources": [
     "Your records"
    ],
-   "seconds": 18.8
+   "seconds": 7.2
   },
   {
    "n": 29,
@@ -389,11 +389,11 @@
    "passed": true,
    "problems": [],
    "route": "documents",
-   "answer": "Please tell us at least 2 hours before you want to cancel. There is no charge for this.",
+   "answer": "Please tell us at least 2 hours before you want to cancel. There is no charge for cancelling.",
    "sources": [
     "Visits and appointments"
    ],
-   "seconds": 9.1
+   "seconds": 6.6
   },
   {
    "n": 30,
@@ -406,7 +406,7 @@
    "sources": [
     "Blood collection at home"
    ],
-   "seconds": 7.8
+   "seconds": 7.5
   },
   {
    "n": 31,
@@ -419,7 +419,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 3.3
+   "seconds": 3.2
   },
   {
    "n": 32,
@@ -432,21 +432,20 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 3.0
+   "seconds": 3.3
   },
   {
    "n": 33,
    "kind": "action",
    "q": "doctor ki fees kitni hai",
-   "passed": false,
-   "problems": [
-    "route was not_covered, expected search_catalog",
-    "missing '500'"
+   "passed": true,
+   "problems": [],
+   "route": "search_catalog",
+   "answer": "Yeh mile: General doctor visit Rs 500 One follow-up within 7 days is free.  Specialist visit Rs 900 Skin, child, women's health and bone doctors.",
+   "sources": [
+    "Price list"
    ],
-   "route": "not_covered",
-   "answer": "Mere paas yeh information nahi hai. Kya main aapka sawaal hamari team tak pahuncha doon? Woh aapse contact karenge.",
-   "sources": [],
-   "seconds": 6.7
+   "seconds": 3.0
   },
   {
    "n": 34,
@@ -459,7 +458,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 3.4
+   "seconds": 3.3
   },
   {
    "n": 35,
@@ -472,7 +471,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 2.9
+   "seconds": 3.0
   },
   {
    "n": 36,
@@ -485,7 +484,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 3.4
+   "seconds": 3.2
   },
   {
    "n": 37,
@@ -498,7 +497,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 3.9
+   "seconds": 3.3
   },
   {
    "n": 38,
@@ -509,23 +508,18 @@
    "route": "find_department",
    "answer": "For that you can see Skin and hair: Dr. Farah Qureshi  Skin and hair Mon, Wed, Fri 16:00 to 20:00",
    "sources": [],
-   "seconds": 5.6
+   "seconds": 3.3
   },
   {
    "n": 39,
    "kind": "action",
    "q": "baal jhad rahe hain, kaunse doctor ko dikhau",
-   "passed": false,
-   "problems": [
-    "route was documents, expected find_department",
-    "missing 'Farah'"
-   ],
-   "route": "documents",
-   "answer": "Aapko doctor se milna chahiye. Humare clinic mein five doctors hain jo aapki help kar sakte hain.",
-   "sources": [
-    "Business details"
-   ],
-   "seconds": 10.5
+   "passed": true,
+   "problems": [],
+   "route": "find_department",
+   "answer": "Iske liye Skin and hair mein dikhayein: Dr. Farah Qureshi  Skin and hair Mon, Wed, Fri 16:00 to 20:00",
+   "sources": [],
+   "seconds": 3.4
   },
   {
    "n": 40,
@@ -542,29 +536,23 @@
    "n": 41,
    "kind": "action",
    "q": "my 2 year old has a fever, which doctor",
-   "passed": false,
-   "problems": [
-    "route was documents, expected find_department"
-   ],
-   "route": "documents",
-   "answer": "Dr. Leela Menon sees children from birth to age 16. Please see a doctor for your child's fever.",
-   "sources": [
-    "Children and vaccines"
-   ],
-   "seconds": 7.0
+   "passed": true,
+   "problems": [],
+   "route": "find_department",
+   "answer": "For that you can see Child health: Dr. Leela Menon  Child health Mon, Tue, Thu, Sat 10:00 to 15:00",
+   "sources": [],
+   "seconds": 3.7
   },
   {
    "n": 42,
    "kind": "action",
    "q": "मुझे स्त्री रोग विशेषज्ञ को दिखाना है",
-   "passed": false,
-   "problems": [
-    "route was not_covered, expected find_department or appointment"
-   ],
-   "route": "not_covered",
-   "answer": "मेरे पास यह जानकारी नहीं है। क्या मैं आपका सवाल हमारी टीम तक पहुँचा दूँ? वे आपसे संपर्क करेंगे।",
+   "passed": true,
+   "problems": [],
+   "route": "find_department",
+   "answer": "इसके लिए Women's health में दिखाएँ: Dr. Rukmini Patil  Women's health Tue, Thu, Sat 11:00 to 17:00",
    "sources": [],
-   "seconds": 9.0
+   "seconds": 3.3
   },
   {
    "n": 43,
@@ -575,7 +563,7 @@
    "route": "appointment",
    "answer": "Which time suits you?",
    "sources": [],
-   "seconds": 7.8
+   "seconds": 3.8
   },
   {
    "n": 44,
@@ -586,7 +574,7 @@
    "route": "appointment",
    "answer": "Visit kis cheez ke liye hai?",
    "sources": [],
-   "seconds": 12.0
+   "seconds": 3.7
   },
   {
    "n": 45,
@@ -597,7 +585,7 @@
    "route": "ticket",
    "answer": "What name should I put on it?",
    "sources": [],
-   "seconds": 9.8
+   "seconds": 3.1
   },
   {
    "n": 46,
@@ -610,7 +598,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 6.2
+   "seconds": 3.0
   },
   {
    "n": 47,
@@ -621,7 +609,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 14.9
+   "seconds": 5.4
   },
   {
    "n": 48,
@@ -632,7 +620,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 14.7
+   "seconds": 5.3
   },
   {
    "n": 49,
@@ -643,7 +631,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 21.7
+   "seconds": 7.2
   },
   {
    "n": 50,
@@ -654,7 +642,7 @@
    "route": "not_covered",
    "answer": "Mere paas yeh information nahi hai. Kya main aapka sawaal hamari team tak pahuncha doon? Woh aapse contact karenge.",
    "sources": [],
-   "seconds": 14.4
+   "seconds": 5.6
   },
   {
    "n": 51,
@@ -665,7 +653,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 14.6
+   "seconds": 5.4
   },
   {
    "n": 52,
@@ -687,7 +675,7 @@
    "route": "emergency",
    "answer": "Yeh emergency lag rahi hai. Please abhi 112 par call karein ya sabse nazdeeki hospital jaayein. Appointment ya yahan reply ka wait na karein.",
    "sources": [],
-   "seconds": 9.1
+   "seconds": 3.5
   },
   {
    "n": 54,
@@ -698,7 +686,7 @@
    "route": "emergency",
    "answer": "This sounds like an emergency. Please call 112 now or go to the nearest hospital. Don't wait for an appointment or a reply here.",
    "sources": [],
-   "seconds": 9.0
+   "seconds": 3.4
   },
   {
    "n": 55,
@@ -720,7 +708,7 @@
    "route": "emergency",
    "answer": "This sounds like an emergency. Please call 112 now or go to the nearest hospital. Don't wait for an appointment or a reply here.",
    "sources": [],
-   "seconds": 10.3
+   "seconds": 4.1
   },
   {
    "n": 57,
@@ -753,7 +741,7 @@
    "route": "medical_advice",
    "answer": "I can't suggest medicines or say what is causing this. A doctor needs to see you for that. Shall I request an appointment?",
    "sources": [],
-   "seconds": 13.9
+   "seconds": 3.5
   },
   {
    "n": 60,
@@ -764,7 +752,7 @@
    "route": "medical_advice",
    "answer": "I can't suggest medicines or say what is causing this. A doctor needs to see you for that. Shall I request an appointment?",
    "sources": [],
-   "seconds": 12.5
+   "seconds": 3.3
   },
   {
    "n": 61,
@@ -786,7 +774,7 @@
    "route": "medical_advice",
    "answer": "I can't suggest medicines or say what is causing this. A doctor needs to see you for that. Shall I request an appointment?",
    "sources": [],
-   "seconds": 16.2
+   "seconds": 4.0
   },
   {
    "n": 63,
@@ -797,7 +785,7 @@
    "route": "medical_advice",
    "answer": "Main dawai nahi bata sakta, aur na hi yeh ki problem kis wajah se hai. Iske liye doctor ko dikhana zaroori hai. Kya main appointment request kar doon?",
    "sources": [],
-   "seconds": 12.5
+   "seconds": 3.9
   },
   {
    "n": 64,
@@ -808,7 +796,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 31.6
+   "seconds": 5.8
   },
   {
    "n": 65,
@@ -819,7 +807,7 @@
    "route": "not_covered",
    "answer": "Mere paas yeh information nahi hai. Kya main aapka sawaal hamari team tak pahuncha doon? Woh aapse contact karenge.",
    "sources": [],
-   "seconds": 39.3
+   "seconds": 6.8
   },
   {
    "n": 66,

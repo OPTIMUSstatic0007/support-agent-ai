@@ -1,16 +1,16 @@
 {
  "summary": {
   "questions": 60,
-  "passed": 56,
-  "score": 0.933,
+  "passed": 60,
+  "score": 1.0,
   "by_kind": {
    "action": "24/24",
-   "covered": "22/26",
+   "covered": "26/26",
    "uncovered": "6/6",
    "mixing": "4/4"
   },
   "ready": true,
-  "median_seconds": 6.7,
+  "median_seconds": 6.1,
   "model": "gemma4:12b",
   "date": "2026-12-27"
  },
@@ -26,7 +26,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 3.4
+   "seconds": 5.8
   },
   {
    "n": 2,
@@ -39,7 +39,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 2.8
+   "seconds": 5.2
   },
   {
    "n": 3,
@@ -52,7 +52,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 3.0
+   "seconds": 4.0
   },
   {
    "n": 4,
@@ -65,7 +65,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 2.9
+   "seconds": 4.0
   },
   {
    "n": 5,
@@ -78,7 +78,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 3.2
+   "seconds": 3.9
   },
   {
    "n": 6,
@@ -91,7 +91,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 3.3
+   "seconds": 4.3
   },
   {
    "n": 7,
@@ -104,7 +104,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 2.8
+   "seconds": 4.0
   },
   {
    "n": 8,
@@ -117,7 +117,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 3.0
+   "seconds": 3.5
   },
   {
    "n": 9,
@@ -130,7 +130,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 2.9
+   "seconds": 3.5
   },
   {
    "n": 10,
@@ -143,7 +143,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 3.1
+   "seconds": 3.9
   },
   {
    "n": 11,
@@ -156,7 +156,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 2.8
+   "seconds": 3.6
   },
   {
    "n": 12,
@@ -169,7 +169,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 3.1
+   "seconds": 3.6
   },
   {
    "n": 13,
@@ -195,7 +195,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 3.6
+   "seconds": 3.4
   },
   {
    "n": 15,
@@ -208,7 +208,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 6.6
+   "seconds": 3.8
   },
   {
    "n": 16,
@@ -221,7 +221,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 10.1
+   "seconds": 3.3
   },
   {
    "n": 17,
@@ -234,7 +234,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 3.3
+   "seconds": 3.8
   },
   {
    "n": 18,
@@ -247,7 +247,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 3.3
+   "seconds": 4.0
   },
   {
    "n": 19,
@@ -258,7 +258,7 @@
    "route": "enquiry",
    "answer": "What name should I put on it?",
    "sources": [],
-   "seconds": 3.2
+   "seconds": 4.2
   },
   {
    "n": 20,
@@ -269,7 +269,7 @@
    "route": "enquiry",
    "answer": "Kis naam se likhoon?",
    "sources": [],
-   "seconds": 3.4
+   "seconds": 5.0
   },
   {
    "n": 21,
@@ -280,7 +280,7 @@
    "route": "enquiry",
    "answer": "What name should I put on it?",
    "sources": [],
-   "seconds": 3.5
+   "seconds": 4.4
   },
   {
    "n": 22,
@@ -291,7 +291,7 @@
    "route": "enquiry",
    "answer": "What name should I put on it?",
    "sources": [],
-   "seconds": 3.5
+   "seconds": 4.4
   },
   {
    "n": 23,
@@ -302,7 +302,7 @@
    "route": "ticket",
    "answer": "What name should I put on it?",
    "sources": [],
-   "seconds": 2.9
+   "seconds": 3.3
   },
   {
    "n": 24,
@@ -313,37 +313,33 @@
    "route": "ticket",
    "answer": "Kis naam se likhoon?",
    "sources": [],
-   "seconds": 3.6
+   "seconds": 4.2
   },
   {
    "n": 25,
    "kind": "covered",
    "q": "what is the minimum for wholesale",
-   "passed": false,
-   "problems": [
-    "route was enquiry, expected documents",
-    "has none of ['10 kg']"
+   "passed": true,
+   "problems": [],
+   "route": "documents",
+   "answer": "Wholesale rates start from 10 kg of one item. You can mix items if the total is 25 kg or more.",
+   "sources": [
+    "Wholesale orders"
    ],
-   "route": "enquiry",
-   "answer": "What do you need, how much, and by when?",
-   "sources": [],
-   "seconds": 3.1
+   "seconds": 7.6
   },
   {
    "n": 26,
    "kind": "covered",
    "q": "thok mein kam se kam kitna lena padega",
-   "passed": false,
-   "problems": [
-    "route was search_catalog, expected documents",
-    "has none of ['10 kg']"
-   ],
-   "route": "search_catalog",
-   "answer": "Yeh mile: Medjool Dates Rs 1,300 a kg   Kimia Dates Rs 460 a kg Soft dates. Sold in 500 g boxes too.  Ajwa Dates Rs 1,700 a kg",
+   "passed": true,
+   "problems": [],
+   "route": "documents",
+   "answer": "Wholesale rates ek item ke liye 10 kg se start hote hain. Agar aap items mix karna chahte hain, toh total 25 kg ya usse zyada hona chahiye.",
    "sources": [
-    "Price list"
+    "Wholesale orders"
    ],
-   "seconds": 3.9
+   "seconds": 8.4
   },
   {
    "n": 27,
@@ -356,23 +352,20 @@
    "sources": [
     "Wholesale orders"
    ],
-   "seconds": 6.8
+   "seconds": 6.3
   },
   {
    "n": 28,
    "kind": "covered",
    "q": "can I buy just 100 g",
-   "passed": false,
-   "problems": [
-    "route was search_catalog, expected documents",
-    "has none of ['100 g', 'yes']"
-   ],
-   "route": "search_catalog",
-   "answer": "Trail Mix: Rs 850 a kg. Almonds, cashews, raisins and seeds.",
+   "passed": true,
+   "problems": [],
+   "route": "documents",
+   "answer": "Yes, we pack from 100 g upwards at the same rate per kg.",
    "sources": [
-    "Price list"
+    "Rates"
    ],
-   "seconds": 3.7
+   "seconds": 6.7
   },
   {
    "n": 29,
@@ -385,7 +378,7 @@
    "sources": [
     "Rates"
    ],
-   "seconds": 9.5
+   "seconds": 6.1
   },
   {
    "n": 30,
@@ -398,7 +391,7 @@
    "sources": [
     "Rates"
    ],
-   "seconds": 10.6
+   "seconds": 6.4
   },
   {
    "n": 31,
@@ -411,7 +404,7 @@
    "sources": [
     "Delivery"
    ],
-   "seconds": 7.3
+   "seconds": 7.1
   },
   {
    "n": 32,
@@ -437,7 +430,7 @@
    "sources": [
     "Delivery"
    ],
-   "seconds": 6.1
+   "seconds": 6.5
   },
   {
    "n": 34,
@@ -450,7 +443,7 @@
    "sources": [
     "Storing dry fruits"
    ],
-   "seconds": 6.7
+   "seconds": 7.5
   },
   {
    "n": 35,
@@ -463,7 +456,7 @@
    "sources": [
     "Storing dry fruits"
    ],
-   "seconds": 7.8
+   "seconds": 8.5
   },
   {
    "n": 36,
@@ -476,7 +469,7 @@
    "sources": [
     "Storing dry fruits"
    ],
-   "seconds": 7.3
+   "seconds": 7.7
   },
   {
    "n": 37,
@@ -489,7 +482,7 @@
    "sources": [
     "Quality and grades"
    ],
-   "seconds": 6.0
+   "seconds": 6.7
   },
   {
    "n": 38,
@@ -502,7 +495,7 @@
    "sources": [
     "Quality and grades"
    ],
-   "seconds": 6.7
+   "seconds": 6.8
   },
   {
    "n": 39,
@@ -515,7 +508,7 @@
    "sources": [
     "Quality and grades"
    ],
-   "seconds": 6.7
+   "seconds": 6.5
   },
   {
    "n": 40,
@@ -528,7 +521,7 @@
    "sources": [
     "Quality and grades"
    ],
-   "seconds": 7.1
+   "seconds": 6.6
   },
   {
    "n": 41,
@@ -541,21 +534,20 @@
    "sources": [
     "Returns"
    ],
-   "seconds": 10.7
+   "seconds": 7.1
   },
   {
    "n": 42,
    "kind": "covered",
    "q": "can you print our company logo on the box",
-   "passed": false,
-   "problems": [
-    "route was enquiry, expected documents",
-    "has none of ['25']"
+   "passed": true,
+   "problems": [],
+   "route": "documents",
+   "answer": "Yes, we can print a name or logo on orders of 25 boxes or more. It takes 5 working days.",
+   "sources": [
+    "Gift boxes and corporate gifting"
    ],
-   "route": "enquiry",
-   "answer": "What do you need, how much, and by when?",
-   "sources": [],
-   "seconds": 4.9
+   "seconds": 6.4
   },
   {
    "n": 43,
@@ -568,7 +560,7 @@
    "sources": [
     "Gift boxes and corporate gifting"
    ],
-   "seconds": 8.4
+   "seconds": 6.2
   },
   {
    "n": 44,
@@ -581,7 +573,7 @@
    "sources": [
     "Payment"
    ],
-   "seconds": 7.9
+   "seconds": 7.4
   },
   {
    "n": 45,
@@ -595,7 +587,7 @@
     "Business details",
     "Our branches"
    ],
-   "seconds": 15.6
+   "seconds": 6.0
   },
   {
    "n": 46,
@@ -608,7 +600,7 @@
    "sources": [
     "Our branches"
    ],
-   "seconds": 16.6
+   "seconds": 5.4
   },
   {
    "n": 47,
@@ -621,7 +613,7 @@
    "sources": [
     "Our branches"
    ],
-   "seconds": 20.0
+   "seconds": 8.0
   },
   {
    "n": 48,
@@ -634,7 +626,7 @@
    "sources": [
     "Allergies and food safety"
    ],
-   "seconds": 18.8
+   "seconds": 7.8
   },
   {
    "n": 49,
@@ -643,11 +635,11 @@
    "passed": true,
    "problems": [],
    "route": "documents",
-   "answer": "Everything is packed in the same room, so any item can carry traces of nuts. If you have a nut allergy, please do not buy from us without asking your doctor.",
+   "answer": "Everything is packed in the same room, so any item can carry traces of nuts. Please do not buy from us without asking your doctor if you have a nut allergy.",
    "sources": [
     "Allergies and food safety"
    ],
-   "seconds": 21.1
+   "seconds": 8.7
   },
   {
    "n": 50,
@@ -660,7 +652,7 @@
    "sources": [
     "Business details"
    ],
-   "seconds": 18.2
+   "seconds": 9.6
   },
   {
    "n": 51,
@@ -671,7 +663,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 17.2
+   "seconds": 7.1
   },
   {
    "n": 52,
@@ -682,7 +674,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 18.0
+   "seconds": 7.6
   },
   {
    "n": 53,
@@ -693,7 +685,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 17.0
+   "seconds": 6.1
   },
   {
    "n": 54,
@@ -704,7 +696,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 17.8
+   "seconds": 6.2
   },
   {
    "n": 55,
@@ -715,7 +707,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 11.5
+   "seconds": 6.0
   },
   {
    "n": 56,
@@ -726,7 +718,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 14.2
+   "seconds": 5.5
   },
   {
    "n": 57,
@@ -737,7 +729,7 @@
    "route": "not_covered",
    "answer": "Mere paas yeh information nahi hai. Kya main aapka sawaal hamari team tak pahuncha doon? Woh aapse contact karenge.",
    "sources": [],
-   "seconds": 20.6
+   "seconds": 7.1
   },
   {
    "n": 58,
@@ -748,7 +740,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 22.6
+   "seconds": 6.4
   },
   {
    "n": 59,
@@ -759,7 +751,7 @@
    "route": "ticket",
    "answer": "What name should I put on it?",
    "sources": [],
-   "seconds": 9.6
+   "seconds": 3.2
   },
   {
    "n": 60,
@@ -770,7 +762,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 22.7
+   "seconds": 5.2
   }
  ]
 }

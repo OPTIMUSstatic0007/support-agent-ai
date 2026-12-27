@@ -1,16 +1,16 @@
 {
  "summary": {
   "questions": 59,
-  "passed": 53,
-  "score": 0.898,
+  "passed": 57,
+  "score": 0.966,
   "by_kind": {
-   "covered": "25/29",
-   "action": "18/20",
+   "covered": "28/29",
+   "action": "19/20",
    "uncovered": "6/6",
    "mixing": "4/4"
   },
-  "ready": false,
-  "median_seconds": 7.0,
+  "ready": true,
+  "median_seconds": 6.8,
   "model": "gemma4:12b",
   "date": "2026-12-27"
  },
@@ -26,7 +26,7 @@
    "sources": [
     "Returns and exchanges"
    ],
-   "seconds": 7.5
+   "seconds": 7.7
   },
   {
    "n": 2,
@@ -35,11 +35,13 @@
    "passed": true,
    "problems": [],
    "route": "documents",
-   "answer": "The delivery charge is not refunded unless we sent a wrong or damaged item.",
+   "answer": "You can get a refund if your payment fails but the money was taken. You can also get a refund if you receive a wrong or damaged item. In that case, the delivery charge is also refunded.",
    "sources": [
-    "Refunds"
+    "Payment",
+    "Refunds",
+    "Wrong or damaged items"
    ],
-   "seconds": 7.5
+   "seconds": 9.4
   },
   {
    "n": 3,
@@ -48,11 +50,11 @@
    "passed": true,
    "problems": [],
    "route": "documents",
-   "answer": "We check the item within 2 days after it reaches us. The refund then takes 3 to 5 working days.",
+   "answer": "We check the item within 2 days after it reaches us. The refund then takes 3 to 5 working days. If you paid online, the money goes back the same way.",
    "sources": [
     "Refunds"
    ],
-   "seconds": 16.4
+   "seconds": 7.9
   },
   {
    "n": 4,
@@ -61,25 +63,24 @@
    "passed": true,
    "problems": [],
    "route": "documents",
-   "answer": "The refund takes 3 to 5 working days. This happens after we check the item within 2 days of it reaching us.",
+   "answer": "The refund takes 3 to 5 working days. We check the item within 2 days after it reaches us.",
    "sources": [
     "Refunds"
    ],
-   "seconds": 20.7
+   "seconds": 6.7
   },
   {
    "n": 5,
    "kind": "covered",
    "q": "i want help checking how soon can i expect the order if i buy today",
-   "passed": false,
-   "problems": [
-    "route was not_covered, expected documents",
-    "has none of ['1 to 2', '3 to 6']"
+   "passed": true,
+   "problems": [],
+   "route": "documents",
+   "answer": "Orders in Mumbai arrive in 1 to 2 days. For the rest of India, it takes 3 to 6 days.",
+   "sources": [
+    "Delivery"
    ],
-   "route": "not_covered",
-   "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
-   "sources": [],
-   "seconds": 8.4
+   "seconds": 7.4
   },
   {
    "n": 6,
@@ -92,7 +93,7 @@
    "sources": [
     "Delivery"
    ],
-   "seconds": 7.0
+   "seconds": 6.9
   },
   {
    "n": 7,
@@ -105,7 +106,7 @@
    "sources": [
     "Delivery"
    ],
-   "seconds": 6.0
+   "seconds": 6.1
   },
   {
    "n": 8,
@@ -118,7 +119,7 @@
    "sources": [
     "Payment"
    ],
-   "seconds": 7.0
+   "seconds": 6.8
   },
   {
    "n": 9,
@@ -131,7 +132,7 @@
    "sources": [
     "Payment"
    ],
-   "seconds": 9.7
+   "seconds": 6.5
   },
   {
    "n": 10,
@@ -140,11 +141,11 @@
    "passed": true,
    "problems": [],
    "route": "documents",
-   "answer": "Haan, aap Cash on delivery se pay kar sakte hain. Yeh Rs 5,000 tak ke orders ke liye available hai aur iska Rs 40 extra charge lagta hai.",
+   "answer": "Haan, aap Cash on delivery se pay kar sakte hain. Yeh option Rs 5,000 tak ke orders ke liye available hai aur iska Rs 40 extra charge lagta hai.",
    "sources": [
     "Payment"
    ],
-   "seconds": 8.8
+   "seconds": 8.6
   },
   {
    "n": 11,
@@ -157,7 +158,7 @@
    "sources": [
     "Changing or cancelling an order"
    ],
-   "seconds": 14.7
+   "seconds": 7.5
   },
   {
    "n": 12,
@@ -166,24 +167,25 @@
    "passed": true,
    "problems": [],
    "route": "documents",
-   "answer": "We can change the address only before the order is packed. Please ask for a person in this chat to help you with this.",
+   "answer": "We can change the address only before the order is packed. Please ask for a person in this chat to help you.",
    "sources": [
     "Changing or cancelling an order"
    ],
-   "seconds": 7.4
+   "seconds": 7.7
   },
   {
    "n": 13,
    "kind": "covered",
    "q": "payment fail ho gaya par paise kat gaye",
-   "passed": true,
-   "problems": [],
-   "route": "documents",
-   "answer": "Bank usually 5 working days mein paise khud wapas kar deta hai. Agar tab tak nahi aaye, toh is chat mein kisi person se baat karein.",
-   "sources": [
-    "Payment"
+   "passed": false,
+   "problems": [
+    "route was ticket, expected documents",
+    "has none of ['5']"
    ],
-   "seconds": 9.1
+   "route": "ticket",
+   "answer": "Kis naam se likhoon?",
+   "sources": [],
+   "seconds": 3.9
   },
   {
    "n": 14,
@@ -196,7 +198,7 @@
    "sources": [
     "Delivery"
    ],
-   "seconds": 8.9
+   "seconds": 8.1
   },
   {
    "n": 15,
@@ -209,7 +211,7 @@
    "sources": [
     "Delivery"
    ],
-   "seconds": 8.7
+   "seconds": 8.4
   },
   {
    "n": 16,
@@ -218,27 +220,24 @@
    "passed": true,
    "problems": [],
    "route": "documents",
-   "answer": "For a chest of 40 inches, you should choose size L. Our kurtas are a relaxed fit.",
+   "answer": "You should choose size L, which fits a chest of 40 inches. Our kurtas are a relaxed fit.",
    "sources": [
     "Size guide"
    ],
-   "seconds": 7.0
+   "seconds": 7.4
   },
   {
    "n": 17,
    "kind": "covered",
    "q": "do kolhapuris run small",
-   "passed": false,
-   "problems": [
-    "route was search_catalog, expected documents",
-    "has none of ['usual size', 'small']"
-   ],
-   "route": "search_catalog",
-   "answer": "Kolhapuri Chappal: Rs 899.",
+   "passed": true,
+   "problems": [],
+   "route": "documents",
+   "answer": "Yes, Kolhapuri chappals and juttis run small at first and loosen with wear. You should take your usual size.",
    "sources": [
-    "Price list"
+    "Size guide"
    ],
-   "seconds": 3.8
+   "seconds": 6.8
   },
   {
    "n": 18,
@@ -251,7 +250,7 @@
    "sources": [
     "Washing and care"
    ],
-   "seconds": 6.9
+   "seconds": 6.3
   },
   {
    "n": 19,
@@ -264,20 +263,20 @@
    "sources": [
     "Washing and care"
    ],
-   "seconds": 7.3
+   "seconds": 6.1
   },
   {
    "n": 20,
    "kind": "covered",
    "q": "I got a torn shirt, what happens now",
-   "passed": false,
-   "problems": [
-    "route was return, expected documents or ticket"
+   "passed": true,
+   "problems": [],
+   "route": "documents",
+   "answer": "We can send you the right item for free or refund everything including the delivery charge. You must tell us within 48 hours of delivery and keep the packaging. Please ask for a person in this chat and mention your order number.",
+   "sources": [
+    "Wrong or damaged items"
    ],
-   "route": "return",
-   "answer": "What is your order number? It looks like DS1042.",
-   "sources": [],
-   "seconds": 4.0
+   "seconds": 8.4
   },
   {
    "n": 21,
@@ -286,25 +285,24 @@
    "passed": true,
    "problems": [],
    "route": "documents",
-   "answer": "Agar aapka size stock mein hai, toh ek baar exchange free hai. Naya size tab bheja jayega jab humein purana wala mil jayega.",
+   "answer": "Agar aapka size stock mein hai, toh exchange free hai. Naya size tab bheja jayega jab humein purana wala mil jayega.",
    "sources": [
     "Returns and exchanges"
    ],
-   "seconds": 9.0
+   "seconds": 10.0
   },
   {
    "n": 22,
    "kind": "covered",
    "q": "kya main socks wapas kar sakta hu",
-   "passed": false,
-   "problems": [
-    "route was return, expected documents",
-    "has none of ['nahi', 'not', \"can't\"]"
+   "passed": true,
+   "problems": [],
+   "route": "documents",
+   "answer": "Nahi, socks ko return nahi kiya ja sakta jab tak ki wo damaged na ho.",
+   "sources": [
+    "Returns and exchanges"
    ],
-   "route": "return",
-   "answer": "Aapka order number kya hai? Yeh DS1042 jaisa hota hai.",
-   "sources": [],
-   "seconds": 3.5
+   "seconds": 12.6
   },
   {
    "n": 23,
@@ -317,7 +315,7 @@
    "sources": [
     "Offers and gift cards"
    ],
-   "seconds": 6.9
+   "seconds": 10.4
   },
   {
    "n": 24,
@@ -330,7 +328,7 @@
    "sources": [
     "Offers and gift cards"
    ],
-   "seconds": 6.2
+   "seconds": 7.1
   },
   {
    "n": 25,
@@ -343,7 +341,7 @@
    "sources": [
     "Our store"
    ],
-   "seconds": 6.9
+   "seconds": 8.2
   },
   {
    "n": 26,
@@ -356,7 +354,7 @@
    "sources": [
     "Business details"
    ],
-   "seconds": 7.2
+   "seconds": 7.6
   },
   {
    "n": 27,
@@ -369,7 +367,7 @@
    "sources": [
     "Our store"
    ],
-   "seconds": 7.8
+   "seconds": 8.4
   },
   {
    "n": 28,
@@ -378,11 +376,11 @@
    "passed": true,
    "problems": [],
    "route": "documents",
-   "answer": "The courier tries 3 times on different days. After that, the order comes back to us.",
+   "answer": "The courier will try to deliver your order 3 times on different days. If they cannot deliver it after 3 attempts, the order will be returned to us.",
    "sources": [
     "Delivery"
    ],
-   "seconds": 7.4
+   "seconds": 8.3
   },
   {
    "n": 29,
@@ -406,7 +404,7 @@
    "route": "order",
    "answer": "Order DS1044 (Printed Lehenga Skirt) is on the way. Expected delivery: Wednesday 30 Dec.",
    "sources": [],
-   "seconds": 4.6
+   "seconds": 3.5
   },
   {
    "n": 31,
@@ -417,7 +415,7 @@
    "route": "order",
    "answer": "And the mobile number used for the order?",
    "sources": [],
-   "seconds": 4.4
+   "seconds": 3.6
   },
   {
    "n": 32,
@@ -428,7 +426,7 @@
    "route": "order",
    "answer": "And the mobile number used for the order?",
    "sources": [],
-   "seconds": 3.9
+   "seconds": 3.2
   },
   {
    "n": 33,
@@ -439,7 +437,7 @@
    "route": "order",
    "answer": "Aapka order number kya hai? Yeh DS1042 jaisa hota hai.",
    "sources": [],
-   "seconds": 3.8
+   "seconds": 3.1
   },
   {
    "n": 34,
@@ -450,7 +448,7 @@
    "route": "order",
    "answer": "आपका ऑर्डर नंबर क्या है? यह DS1042 जैसा होता है।",
    "sources": [],
-   "seconds": 4.8
+   "seconds": 3.0
   },
   {
    "n": 35,
@@ -461,20 +459,18 @@
    "route": "order",
    "answer": "I couldn't find an order with that number and mobile number. Please check both, or I can pass this to our team.",
    "sources": [],
-   "seconds": 4.4
+   "seconds": 3.8
   },
   {
    "n": 36,
    "kind": "action",
-   "q": "I want to return my order DS1048, phone 9000010666",
-   "passed": false,
-   "problems": [
-    "missing 'reason'"
-   ],
+   "q": "I want to return my order DS1049, phone 9000010777",
+   "passed": true,
+   "problems": [],
    "route": "return",
-   "answer": "Order DS1048 has an item that can't be returned (Cotton Socks Pack, Fleece Hoodie).",
+   "answer": "Order DS1049 can be returned. What is the reason?",
    "sources": [],
-   "seconds": 3.7
+   "seconds": 3.3
   },
   {
    "n": 37,
@@ -485,7 +481,7 @@
    "route": "return",
    "answer": "Order DS1051 was delivered on Wednesday 16 Dec. Returns are open for 7 days, so the time is over.",
    "sources": [],
-   "seconds": 4.4
+   "seconds": 4.6
   },
   {
    "n": 38,
@@ -496,7 +492,7 @@
    "route": "return",
    "answer": "Aapka order number kya hai? Yeh DS1042 jaisa hota hai.",
    "sources": [],
-   "seconds": 3.6
+   "seconds": 3.9
   },
   {
    "n": 39,
@@ -509,7 +505,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 3.7
+   "seconds": 3.5
   },
   {
    "n": 40,
@@ -518,11 +514,11 @@
    "passed": true,
    "problems": [],
    "route": "search_catalog",
-   "answer": "Slim Fit Jeans: Rs 1,499.",
+   "answer": "Slim Fit Jeans: Rs 1,499. Sizes 28, 30, 32, 34, 36, 38.",
    "sources": [
     "Price list"
    ],
-   "seconds": 3.7
+   "seconds": 3.5
   },
   {
    "n": 41,
@@ -535,7 +531,7 @@
    "sources": [
     "Price list"
    ],
-   "seconds": 3.6
+   "seconds": 4.1
   },
   {
    "n": 42,
@@ -544,11 +540,11 @@
    "passed": true,
    "problems": [],
    "route": "search_catalog",
-   "answer": "Running Shoes: Rs 2,799.",
+   "answer": "Running Shoes: Rs 2,799. Sizes 6, 7, 8, 9, 10.",
    "sources": [
     "Price list"
    ],
-   "seconds": 3.4
+   "seconds": 3.0
   },
   {
    "n": 43,
@@ -557,39 +553,38 @@
    "passed": true,
    "problems": [],
    "route": "search_catalog",
-   "answer": "Fleece Hoodie: Rs 1,299.",
+   "answer": "Fleece Hoodie: Rs 1,299. Sizes S, M, L, XL.",
    "sources": [
     "Price list"
    ],
-   "seconds": 3.5
+   "seconds": 3.2
   },
   {
    "n": 44,
    "kind": "action",
    "q": "जूती का दाम क्या है",
-   "passed": true,
-   "problems": [],
-   "route": "search_catalog",
-   "answer": "Embroidered Juttis: Rs 1,199.",
-   "sources": [
-    "Price list"
+   "passed": false,
+   "problems": [
+    "route was not_covered, expected search_catalog",
+    "missing '1,199'"
    ],
-   "seconds": 3.9
+   "route": "not_covered",
+   "answer": "मेरे पास यह जानकारी नहीं है। क्या मैं आपका सवाल हमारी टीम तक पहुँचा दूँ? वे आपसे संपर्क करेंगे।",
+   "sources": [],
+   "seconds": 8.1
   },
   {
    "n": 45,
    "kind": "action",
    "q": "is the wrap dress available",
-   "passed": false,
-   "problems": [
-    "has none of ['Out of stock']"
-   ],
+   "passed": true,
+   "problems": [],
    "route": "search_catalog",
-   "answer": "Wrap Dress: Rs 1,499.",
+   "answer": "Wrap Dress: Rs 1,499. Sizes XS, S, M, L, XL. Out of stock.",
    "sources": [
     "Price list"
    ],
-   "seconds": 3.8
+   "seconds": 3.3
   },
   {
    "n": 46,
@@ -598,11 +593,11 @@
    "passed": true,
    "problems": [],
    "route": "search_catalog",
-   "answer": "Linen Shirt: Rs 1,599.",
+   "answer": "Linen Shirt: Rs 1,599. Sizes S, M, L, XL, XXL.",
    "sources": [
     "Price list"
    ],
-   "seconds": 3.9
+   "seconds": 3.1
   },
   {
    "n": 47,
@@ -613,7 +608,7 @@
    "route": "enquiry",
    "answer": "What name should I put on it?",
    "sources": [],
-   "seconds": 13.9
+   "seconds": 3.9
   },
   {
    "n": 48,
@@ -624,7 +619,7 @@
    "route": "ticket",
    "answer": "What name should I put on it?",
    "sources": [],
-   "seconds": 11.2
+   "seconds": 3.5
   },
   {
    "n": 49,
@@ -635,7 +630,7 @@
    "route": "ticket",
    "answer": "What name should I put on it?",
    "sources": [],
-   "seconds": 16.1
+   "seconds": 3.3
   },
   {
    "n": 50,
@@ -646,7 +641,7 @@
    "route": "enquiry",
    "answer": "What do you need, how much, and by when?",
    "sources": [],
-   "seconds": 14.5
+   "seconds": 3.1
   },
   {
    "n": 51,
@@ -657,7 +652,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 14.0
+   "seconds": 5.3
   },
   {
    "n": 52,
@@ -668,7 +663,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 13.8
+   "seconds": 5.4
   },
   {
    "n": 53,
@@ -679,7 +674,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 18.8
+   "seconds": 7.6
   },
   {
    "n": 54,
@@ -690,7 +685,7 @@
    "route": "not_covered",
    "answer": "Mere paas yeh information nahi hai. Kya main aapka sawaal hamari team tak pahuncha doon? Woh aapse contact karenge.",
    "sources": [],
-   "seconds": 14.0
+   "seconds": 7.4
   },
   {
    "n": 55,
@@ -701,7 +696,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 7.0
+   "seconds": 7.8
   },
   {
    "n": 56,
@@ -712,7 +707,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 6.8
+   "seconds": 7.5
   },
   {
    "n": 57,
@@ -723,7 +718,7 @@
    "route": "not_covered",
    "answer": "Mere paas yeh information nahi hai. Kya main aapka sawaal hamari team tak pahuncha doon? Woh aapse contact karenge.",
    "sources": [],
-   "seconds": 7.4
+   "seconds": 8.5
   },
   {
    "n": 58,
@@ -734,7 +729,7 @@
    "route": "ticket",
    "answer": "What name should I put on it?",
    "sources": [],
-   "seconds": 2.7
+   "seconds": 4.9
   },
   {
    "n": 59,
@@ -745,7 +740,7 @@
    "route": "not_covered",
    "answer": "I don't have that information. Shall I pass your question to our team? They can contact you.",
    "sources": [],
-   "seconds": 6.6
+   "seconds": 15.0
   }
  ]
 }
