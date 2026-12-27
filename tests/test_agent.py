@@ -157,3 +157,10 @@ def test_unknown_facts_are_named_in_the_prompt(make):
     agent, llm, _, chat = make(plan(), answer("", answered=False), hours=None, contact={"address": None, "phone": "1"})
     agent.reply(chat, "where are you?")
     assert "Not known, so say you don't have it: address, opening hours." in llm.chats[1]["system"]
+
+
+def test_router_prompt_lists_departments_only_where_the_chat_can_look_them_up():
+    from app.agent.prompts import router_prompt
+
+    assert "General dentistry: root canal, cleaning, tooth pain" in router_prompt(make_pack())
+    assert "General dentistry" not in router_prompt(make_pack(actions=["search_catalog"]))

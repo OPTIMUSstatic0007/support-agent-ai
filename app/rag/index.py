@@ -71,7 +71,7 @@ class PackIndex:
             self.chunks = chunks
         return len(new)
 
-    def search(self, query: str, k: int = 5) -> list[Hit]:
+    def search(self, query: str, k: int = 8) -> list[Hit]:
         words = [w for w in re.findall(r"\w+", query.lower()) if w not in STOPWORDS]
         if not self.chunks or not re.search(r"\w", query):
             return []

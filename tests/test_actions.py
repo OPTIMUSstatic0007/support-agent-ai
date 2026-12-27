@@ -214,3 +214,8 @@ def test_named_items_uses_the_longest_phrase_the_customer_typed():
     assert [i["id"] for i in named_items(pack, "akal daad nikalne ka kharcha")] == ["b"]
     assert [i["id"] for i in named_items(pack, "Veg cheese frankie price?")] == ["d"]
     assert named_items(pack, "akal") == []
+
+
+def test_item_line_says_when_something_is_out_of_stock():
+    item = {"name": "Wrap Dress", "price": 1499, "sizes": ["S", "M"], "in_stock": False, "note": "Cotton."}
+    assert item_line(item) == "Wrap Dress: Rs 1,499. Sizes S, M. Out of stock. Cotton."

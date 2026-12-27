@@ -93,17 +93,22 @@ def named_items(pack: Pack, text: str) -> list[dict]:
     return found
 
 
-def item_card(item: dict, language: Language = "en") -> dict:
+def _tags(item: dict) -> list[str]:
     tags = [t for t, on in (("Jain option", item.get("jain")), ("Vegan", item.get("vegan"))) if on]
     if item.get("sizes"):
         tags.append("Sizes " + ", ".join(map(str, item["sizes"])))
     if item.get("in_stock") is False:
         tags.append("Out of stock")
-    return {"title": item["name"], "price": price_text(item, language), "note": item.get("note", ""), "tags": tags}
+    return tags
+
+
+def item_card(item: dict, language: Language = "en") -> dict:
+    return {"title": item["name"], "price": price_text(item, language), "note": item.get("note", ""), "tags": _tags(item)}
 
 
 def item_line(item: dict, language: Language = "en") -> str:
-    line = f"{item['name']}: {price_text(item, language)}."
+    parts = [f"{item['name']}: {price_text(item, language)}", *_tags(item)]
+    line = " ".join(f"{part}." for part in parts)
     return f"{line} {item['note']}" if item.get("note") else line
 
 
