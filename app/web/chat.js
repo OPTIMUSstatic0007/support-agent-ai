@@ -33,6 +33,8 @@ const clock = (time) => {
 };
 
 function showOpenState() {
+  // Unknown hours: show no sign, and don't leave the last business's sign up after a switch.
+  $("tag").hidden = !pack.hours;
   if (!pack.hours) return;
   const now = new Date();
   const time = now.toTimeString().slice(0, 5);
@@ -49,7 +51,6 @@ function showOpenState() {
   }
   $("tag-state").textContent = open ? "Open" : "Closed";
   $("tag-detail").textContent = detail;
-  $("tag").hidden = false;
 }
 
 function showPack() {

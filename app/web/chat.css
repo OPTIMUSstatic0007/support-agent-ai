@@ -9,8 +9,8 @@
 .tag { align-self: flex-start; position: relative; margin: 26px 0 0 14px; padding: 12px 22px 10px; background: var(--accent);
   color: var(--ink); border-radius: 6px; transform-origin: 50% -26px; transform: rotate(-3deg); animation: hang 1.6s ease-out 1; }
 .tag::before { content: ""; position: absolute; left: 18%; right: 18%; bottom: 100%; height: 26px;
-  background: linear-gradient(to top right, transparent calc(50% - 1px), #fff 0 calc(50% + 1px), transparent 0) left / 50% 100% no-repeat,
-    linear-gradient(to top left, transparent calc(50% - 1px), #fff 0 calc(50% + 1px), transparent 0) right / 50% 100% no-repeat; }
+  background: linear-gradient(to bottom right, transparent calc(50% - 1px), #fff 0 calc(50% + 1px), transparent 0) left / 50% 100% no-repeat,
+    linear-gradient(to bottom left, transparent calc(50% - 1px), #fff 0 calc(50% + 1px), transparent 0) right / 50% 100% no-repeat; }
 .tag span { display: block; font: 800 30px/1 Baloo, sans-serif; }
 .tag small { font-size: 16px; }
 @keyframes hang { 0% { transform: rotate(9deg); } 30% { transform: rotate(-9deg); } 60% { transform: rotate(1deg); } 80% { transform: rotate(-5deg); } 100% { transform: rotate(-3deg); } }
@@ -21,9 +21,10 @@
 .shelf button { width: 100%; padding: 9px 0; text-align: left; background: none; border: 0; border-top: 1px solid rgb(255 255 255 / .28);
   color: #fff; font-weight: 600; }
 .shelf button:hover:not(:disabled) { color: var(--accent); }
-.demo { font-size: 15px; }
+.sign .demo { margin-top: 10px; font-size: 16px; max-width: 40ch; }
 
 /* The counter */
+.counter :focus-visible { outline-color: var(--primary); }
 .counter { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--ground); }
 .log { flex: 1; min-height: 0; overflow-y: auto; padding: 32px clamp(18px, 4vw, 56px) 16px; display: flex; flex-direction: column; gap: 14px; }
 .log > :first-child { margin-top: auto; }
@@ -56,7 +57,7 @@
 
 form { display: flex; gap: 10px; align-items: flex-end; padding: 14px clamp(18px, 4vw, 56px) max(20px, env(safe-area-inset-bottom)); background: #fff; }
 textarea { flex: 1; min-width: 0; resize: none; max-height: 140px; padding: 10px 4px; border: 0; border-bottom: 2px solid var(--primary); background: none; font-size: 18px; }
-textarea:focus-visible { outline: none; border-bottom-color: var(--accent); box-shadow: 0 2px 0 var(--accent); }
+textarea:focus-visible { outline: none; box-shadow: 0 2px 0 var(--primary); }
 textarea::placeholder { color: var(--muted); }
 #send { min-height: 48px; padding: 0 24px; border: 0; border-radius: 6px; background: var(--accent); color: var(--ink); font-weight: 600; }
 
@@ -64,12 +65,12 @@ textarea::placeholder { color: var(--muted); }
   .shop { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
   .front { display: grid; grid-template-columns: 1fr auto; gap: 0 14px; align-items: center; padding: 14px 18px 12px; overflow: visible; }
   .sign h1 { font-size: clamp(26px, 8vw, 38px); line-height: 1; }
-  .sign p, .shelf { display: none; }
+  #tagline, .shelf { display: none; }
   .tag { margin: 0; padding: 7px 12px 5px; animation: none; transform: rotate(-2deg); text-align: center; }
   .tag::before { display: none; }
   .tag span { font-size: 19px; }
   .tag small { font-size: 14px; display: block; line-height: 1.2; }
-  .demo { grid-column: 1 / -1; font-size: 14px; margin-top: 4px; }
+  .sign .demo { font-size: 14px; line-height: 1.3; margin-top: 4px; }
   .choices { flex-wrap: nowrap; overflow-x: auto; }
   .choices button { flex: none; }
   .log { padding-top: 18px; }

@@ -52,6 +52,16 @@ pipeline {
                 '''
             }
         }
+
+        // The tests use a stand-in model, so Jenkins needs no Ollama, GPU or key.
+        stage('Test') {
+            steps {
+                bat '''
+                call %VENV%\\Scripts\\activate
+                python -m pytest -q
+                '''
+            }
+        }
     }
 
     post {

@@ -1,4 +1,5 @@
 body { background: #eef2f3; }
+:focus-visible { outline-color: #17333c; }
 h1 { font-size: 30px; font-weight: 700; }
 .login { width: min(360px, calc(100% - 36px)); margin: 18vh auto 0; display: grid; gap: 10px; }
 .login label { font-weight: 600; }
