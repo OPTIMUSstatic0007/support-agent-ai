@@ -46,3 +46,8 @@ build/
 # Misc
 *.sqlite3
 *.db
+# Real client packs: never commit
+packs-private/
+
+# Local data
+data/
