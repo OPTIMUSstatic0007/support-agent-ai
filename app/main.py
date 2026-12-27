@@ -1,25 +1,26 @@
-"""
-FastAPI application entry point for Support Agent AI.
+"""FastAPI entry point. Run with: uvicorn app.main:app"""
 
-Provides the ``app`` instance used by Uvicorn and the test suite.
-Once the backend-foundation branch is merged, this module will be
-replaced by the full implementation (lifespan, middleware, exception
-handlers, config-driven settings, etc.).
-"""
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-app = FastAPI(
-    title="Support Agent AI",
-    version="0.1.0",
-)
+from app.api.routes.health import router as health_router
+from app.core.config import Settings, settings
+from app.core.exceptions import register_exception_handlers
+from app.core.logging import logger
 
 
-@app.get("/health", tags=["Health"])
-async def health_check() -> dict:
-    """Basic health check endpoint."""
-    return {
-        "status": "healthy",
-        "application": "Support Agent AI",
-        "version": "0.1.0",
-    }
+def create_app(config: Settings = settings) -> FastAPI:
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        logger.info(f"Starting {config.app_name} v{config.app_version}")
+        yield
+        logger.info(f"Stopping {config.app_name}")
+
+    app = FastAPI(title=config.app_name, version=config.app_version, debug=config.debug, lifespan=lifespan)
+    register_exception_handlers(app)
+    app.include_router(health_router)
+    return app
+
+
+app = create_app()
